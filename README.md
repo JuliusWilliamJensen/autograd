@@ -14,7 +14,12 @@ A tiny reverse-mode autograd engine on top of numpy, to see what happens behind
 There is `+ - * / **`, `@` for matrices, `sum`, `mean`, `tanh` and `relu`, with
 broadcasting. Gradients of leaves add up until you reset them.
 
-Next up: layers, an optimizer and a small training example.
+`autograd.nn` has `Linear` and `Sequential`, `autograd.optim` has `SGD` with
+momentum. A small network that learns to separate two spirals:
+
+    python -m examples.spirals
+
+Next up: softmax with cross entropy, then Adam.
 
 ## Tests
 

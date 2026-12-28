@@ -16,11 +16,11 @@ broadcasting. Gradients of leaves add up until you reset them.
 
 `autograd.nn` has `Linear`, `Sequential` and `cross_entropy`, which takes raw
 scores and class indices and does the softmax itself. `autograd.optim` has `SGD`
-with momentum. A small network that learns to separate three spirals:
+with momentum and `Adam`. A small network that learns to separate three spirals:
 
     python -m examples.spirals
 
-Next up: Adam.
+Next up: training in mini-batches.
 
 ## Tests
 

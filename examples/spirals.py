@@ -4,7 +4,7 @@ import numpy as np
 
 from autograd import Tensor
 from autograd.nn import Linear, Sequential, cross_entropy
-from autograd.optim import SGD
+from autograd.optim import Adam
 
 
 def spirals(n, rng):
@@ -23,14 +23,14 @@ def main():
     model = Sequential(
         Linear(2, 32, rng), Tensor.tanh, Linear(32, 32, rng), Tensor.tanh, Linear(32, 3, rng)
     )
-    opt = SGD(model.params(), lr=0.2, momentum=0.9)
-    for step in range(2001):
+    opt = Adam(model.params(), lr=0.01)
+    for step in range(1001):
         opt.zero_grad()
         out = model(Tensor(x))
         loss = cross_entropy(out, y)
         loss.backward()
         opt.step()
-        if step % 250 == 0:
+        if step % 100 == 0:
             accuracy = (out.data.argmax(axis=1) == y).mean()
             print(f"step {step:4}  loss {loss.data:.4f}  accuracy {accuracy:.0%}")
 

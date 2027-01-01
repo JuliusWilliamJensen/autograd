@@ -3,6 +3,7 @@
 import numpy as np
 
 from autograd import Tensor
+from autograd.data import batches
 from autograd.nn import Linear, Sequential, cross_entropy
 from autograd.optim import Adam
 
@@ -19,20 +20,22 @@ def spirals(n, rng):
 
 def main():
     rng = np.random.default_rng(0)
-    x, y = spirals(100, rng)
+    x, y = spirals(300, rng)
+    # tanh is almost linear for inputs this small and gets stuck with noisy batches
     model = Sequential(
-        Linear(2, 32, rng), Tensor.tanh, Linear(32, 32, rng), Tensor.tanh, Linear(32, 3, rng)
+        Linear(2, 32, rng), Tensor.relu, Linear(32, 32, rng), Tensor.relu, Linear(32, 3, rng)
     )
     opt = Adam(model.params(), lr=0.01)
-    for step in range(1001):
-        opt.zero_grad()
-        out = model(Tensor(x))
-        loss = cross_entropy(out, y)
-        loss.backward()
-        opt.step()
-        if step % 100 == 0:
+    for epoch in range(1, 41):
+        for bx, by in batches(x, y, 32, rng):
+            opt.zero_grad()
+            cross_entropy(model(Tensor(bx)), by).backward()
+            opt.step()
+        if epoch % 5 == 0:
+            out = model(Tensor(x))
+            loss = cross_entropy(out, y)
             accuracy = (out.data.argmax(axis=1) == y).mean()
-            print(f"step {step:4}  loss {loss.data:.4f}  accuracy {accuracy:.0%}")
+            print(f"epoch {epoch:2}  loss {loss.data:.4f}  accuracy {accuracy:.0%}")
 
 
 if __name__ == "__main__":

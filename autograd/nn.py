@@ -37,6 +37,9 @@ def cross_entropy(logits, labels):
     labels = np.asarray(labels)
     if labels.shape != logits.shape[:1]:
         raise ValueError(f"need one label per row, got {labels.shape} for {logits.shape}")
+    # numpy would take -1 as the last class
+    if (labels < 0).any():
+        raise ValueError("labels can't be negative")
     rows = np.arange(len(labels))
     # shifting a row doesn't change its softmax, but keeps exp from overflowing
     z = logits.data - logits.data.max(axis=1, keepdims=True)

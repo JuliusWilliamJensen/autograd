@@ -78,6 +78,10 @@ class CrossEntropyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             cross_entropy(Tensor(np.zeros((3, 2))), [[0], [1], [1]])
 
+    def test_negative_labels_are_rejected(self):
+        with self.assertRaises(ValueError):
+            cross_entropy(Tensor(np.zeros((2, 3))), [0, -1])
+
 
 class SGDTest(unittest.TestCase):
     def test_step(self):
